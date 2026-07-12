@@ -113,7 +113,9 @@
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans:    'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono:    'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
 
+:root:root {
   /* ==========================================
    * STRUCTURAL NUDGES — soft, pillowy corners + a gentle lift
    * ========================================== */

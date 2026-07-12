@@ -114,7 +114,9 @@
   --font-display: 'Space Grotesk', 'Arial Black', Impact, sans-serif;
   --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono:    'Space Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
 
+:root:root {
   /* ==========================================
    * STRUCTURAL NUDGES — the brutalist signature
    * Sharp corners everywhere (except the full-round spinner), a hard black

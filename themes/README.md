@@ -2,7 +2,7 @@
 
 Alternate **brand layers**. Each file here is a complete, drop-in replacement
 for `css/00-tokens-brand.css`: it defines every semantic name in the
-[brand contract](../README.md#brand-contract) scoped to `:root`, so the seven
+[brand contract](../README.md#brand-contract) scoped to `:root`, so the six
 shared files render unchanged. Pick one — an app uses exactly one brand file.
 
 | Theme | File | Mood | Accent | Fonts (display / sans / mono) |
@@ -17,7 +17,7 @@ shared files render unchanged. Pick one — an app uses exactly one brand file.
 
 1. Copy the chosen file into the app's stylesheet directory **as
    `00-tokens-brand.css`** (replacing the default). Everything else — the
-   structural layer and the six component files — is unchanged.
+   structural layer and the five component files — is unchanged.
 2. Load that theme's Google Fonts. The `<link>` is at the top of each theme
    file. With no webfont the stacks fall back to solid system fonts, so the
    theme still reads as intended.
