@@ -1,0 +1,94 @@
+# Design System
+
+A plain-CSS design system — no build step, no dependencies. Extracted from
+[VantageLedger](https://vantage-ledger.com); the "Editorial" look (cream paper,
+ink black, forest-emerald accent) ships as the example brand.
+
+Open `demo/index.html` in a browser to see every token, utility, and component.
+
+## Files
+
+| File | Layer | Purpose |
+|------|-------|---------|
+| `css/00-tokens-brand.css` | **Brand (per-app)** | Colors, font stacks, wordmark. Replace values per app. |
+| `css/00-tokens-structural.css` | Shared | Type scale, spacing, borders, radii, shadows, motion, z-index, component tokens, token utilities. |
+| `css/01-buttons.css` | Shared | Buttons (`.btn`, variants, sizes, groups). |
+| `css/02-forms.css` | Shared | Inputs, selects, textareas, checkboxes/radios, notices, input groups. |
+| `css/03-layout.css` | Shared | Containers, grid, flex, gap, margin/padding, display utilities. |
+| `css/04-components.css` | Shared | Badges, alerts, dividers, code, spinners, progress bars, tooltips. |
+| `css/05-typography.css` | Shared | Headings, links, size/weight/leading/tracking utilities, truncation. |
+
+Files are numbered for load order; include them all, in order. CSS custom
+properties don't care about definition order, so the two `00-` files can load
+in either order relative to each other.
+
+## Usage in an app
+
+**Vendor the files — don't package them.** Copy `css/*` into the app's
+stylesheet directory (in Rails: `app/assets/stylesheets/`, where the numbered
+names slot into propshaft's alphabetical load order). When you improve the
+system inside an app, port the change back here deliberately, and vice versa.
+Each app is free to diverge; this repo is the reference copy, not a dependency.
+
+App-specific styles (domain components, taxonomy colors, extra tokens) live in
+the app's own CSS files on top of the core — never edit domain styling into
+these seven files.
+
+### Fonts
+
+The example brand expects these Google Fonts (adjust per brand):
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+```
+
+### Body reset
+
+The system assumes a minimal reset in the app's own CSS:
+
+```css
+body { margin: 0; padding: 0; }
+```
+
+and typically:
+
+```css
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+```
+
+## Rebranding
+
+Rewrite `00-tokens-brand.css` for the new app, keeping every semantic name.
+The shared files never reference raw ramp names (e.g. `--emerald-500`) — only
+the semantic aliases — so your brand file can use any ramp (or none) internally
+as long as it defines the contract below.
+
+### Brand contract
+
+The semantic names the shared files depend on. All of them must be defined:
+
+- **Surfaces**: `--paper`, `--paper-soft`, `--paper-sunken`, `--paper-warm`
+- **Ink**: `--ink`, `--ink-secondary`, `--ink-muted`, `--ink-faint`,
+  `--ink-disabled`, `--ink-inverse`, `--ink-pressed`
+- **Lines**: `--line`, `--line-strong`, `--line-rule`
+- **Accent**: `--accent`, `--accent-hover`, `--accent-pressed`,
+  `--accent-soft`, `--accent-tint`
+- **Positive**: `--positive`, `--positive-bg`, `--positive-tint`,
+  `--positive-strong`, `--positive-pressed`, `--positive-border`,
+  `--positive-text`
+- **Negative**: `--negative`, `--negative-bg`, `--negative-tint`,
+  `--negative-strong`, `--negative-pressed`
+- **Premium / warning**: `--premium`, `--premium-bg`, `--premium-tint`,
+  `--premium-strong`, `--premium-pressed`
+- **Info**: `--info`, `--info-bg`, `--info-tint`, `--info-strong`
+- **Dark surfaces**: `--accent-on-dark`, `--ink-on-dark-muted`
+- **Neutral ramp**: `--color-gray-50` … `--color-gray-900`
+- **Font stacks**: `--font-display`, `--font-sans`, `--font-mono`
+
+Everything structural (type scale, spacing, radii, shadows, motion, component
+tokens) lives in `00-tokens-structural.css` and normally doesn't change per
+brand — though an app may override individual values after the fact if needed.
