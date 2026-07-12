@@ -117,6 +117,10 @@
 :root:root {
   /* ==========================================
    * STRUCTURAL NUDGES — soft floating cards, the SaaS default
+   * Scoped to :root:root (specificity 0,0,2,0) so it wins over
+   * css/00-tokens-structural.css despite loading first. To override one of
+   * these tokens an app must match-or-beat that specificity (:root:root or
+   * later); a plain :root override loses.
    * ========================================== */
   --card-shadow:       var(--shadow-sm);
   --card-shadow-hover: var(--shadow-md);

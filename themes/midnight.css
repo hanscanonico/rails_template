@@ -125,7 +125,10 @@
 :root:root {
   /* ==========================================
    * STRUCTURAL NUDGES — dark themes need visible edges, not shadows
-   * (Overrides a few structural tokens; safe per README.)
+   * Scoped to :root:root (specificity 0,0,2,0) so it wins over
+   * css/00-tokens-structural.css despite loading first. To override one of
+   * these tokens an app must match-or-beat that specificity (:root:root or
+   * later); a plain :root override loses.
    * ========================================== */
   --card-border-color: var(--line);
   --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.55);

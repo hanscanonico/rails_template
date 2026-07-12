@@ -120,8 +120,10 @@
   /* ==========================================
    * STRUCTURAL NUDGES — the brutalist signature
    * Sharp corners everywhere (except the full-round spinner), a hard black
-   * offset shadow, and strong borders. Overrides structural tokens; per README
-   * an app may legitimately override individual values.
+   * offset shadow, and strong borders. Scoped to :root:root (specificity
+   * 0,0,2,0) so it wins over css/00-tokens-structural.css even though the theme
+   * loads first. An app that wants to override one of these tokens must do so at
+   * matching-or-higher specificity (:root:root or later); a plain :root loses.
    * ========================================== */
   --radius-sm:      0;
   --radius-xs:      0;

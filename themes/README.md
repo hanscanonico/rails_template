@@ -38,8 +38,12 @@ then reload. Revert when done.
   `--color-gray-900` the *lightest*) because the shared files use `gray-800` as
   the tooltip background against `--paper` text — on a dark theme that has to be
   a light surface. Every `--color-gray-*` usage stays legible as a result.
-- **Sunset** and **Mono** add a small, clearly-labelled block of *structural
-  nudges* (radii, shadows) at the end of their `:root`. The README allows an app
-  to override individual structural values; these are the theme's character
-  (pillowy vs. sharp) and are kept minimal. `--radius-full` is preserved so
-  spinners stay circular.
+- **Midnight**, **Clinical**, **Sunset** and **Mono** each add a small,
+  clearly-labelled block of *structural nudges* (radii, shadows, borders) — the
+  theme's character (pillowy vs. sharp). These live in a separate,
+  higher-specificity `:root:root` block (specificity 0,0,2,0), not the plain
+  `:root`, so they win over `css/00-tokens-structural.css` even though the theme
+  loads first. Because of that specificity, an app that wants to override one of
+  these structural tokens must do so at matching-or-higher specificity
+  (`:root:root` or later in the cascade); a plain `:root` override will lose.
+  `--radius-full` is preserved so spinners stay circular.
