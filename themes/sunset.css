@@ -1,0 +1,151 @@
+/*
+ * Brand Tokens — "Sunset" theme
+ * =============================
+ * Swap-in brand layer: warm, vivid, friendly. Copy this file over
+ * `css/00-tokens-brand.css` to rebrand an app. Defines every semantic name
+ * in the brand contract, scoped to :root; shared files render unchanged.
+ *
+ * Mood: warm consumer product. Peach-cream surfaces, a coral accent, soft
+ * pillowy radii. Fraunces headlines, Plus Jakarta Sans UI, IBM Plex Mono data.
+ *
+ * Fonts (Google):
+ *   https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap
+ */
+
+:root {
+  /* ==========================================
+   * SURFACES — warm peach-cream
+   * ========================================== */
+  --paper:        #FFF7F0;   /* page background */
+  --paper-soft:   #FFFFFF;   /* card surface */
+  --paper-sunken: #FBEADC;   /* sunken / disabled */
+  --paper-warm:   #FEEFE2;   /* hover tint */
+
+  /* ==========================================
+   * INK — warm brown-black
+   * ========================================== */
+  --ink:           #2B1B12;
+  --ink-secondary: #4A3225;
+  --ink-muted:     #8A6B58;
+  --ink-faint:     #B39684;
+  --ink-disabled:  #D8C3B4;
+  --ink-inverse:   #FFF7F0;
+
+  /* ==========================================
+   * LINES
+   * ========================================== */
+  --line:        #F0DECB;
+  --line-strong: #DCC3AC;
+  --line-rule:   var(--ink);
+
+  /* ==========================================
+   * ACCENT — coral
+   * ========================================== */
+  --coral-50:  #FFF1EC;
+  --coral-100: #FFE0D5;
+  --coral-200: #FFC2AD;
+  --coral-300: #FF9E7D;
+  --coral-400: #FB7A4F;
+  --coral-500: #F1592E;   /* MAIN */
+  --coral-600: #D8431C;
+  --coral-700: #B23415;
+  --coral-800: #8A2811;
+  --coral-900: #5E1B0C;
+
+  --accent:         var(--coral-500);
+  --accent-hover:   var(--coral-600);
+  --accent-pressed: var(--coral-700);
+  --accent-soft:    var(--coral-50);
+  --accent-tint:    var(--coral-100);
+
+  /* ==========================================
+   * SIGNALS — positive / negative / premium / info
+   * Negative is crimson, kept clearly distinct from the coral accent.
+   * ========================================== */
+
+  --positive:        #2FA36B;
+  --positive-bg:     rgba(47, 163, 107, 0.12);
+  --positive-tint:   #E6F6EE;
+  --positive-strong: #26895A;
+  --positive-pressed:#1E6E48;
+  --positive-border: #A9E2C4;
+  --positive-text:   #1E6E48;
+
+  --negative:        #C42E3B;
+  --negative-bg:     rgba(196, 46, 59, 0.12);
+  --negative-tint:   #FBE4E6;
+  --negative-strong: #A32530;
+  --negative-pressed:#821C25;
+
+  --premium:         #E0A020;
+  --premium-bg:      rgba(224, 160, 32, 0.14);
+  --premium-tint:    #FCF2D9;
+  --premium-strong:  #BE861A;
+  --premium-pressed: #986A13;
+
+  --info:            #3E7CC4;
+  --info-bg:         rgba(62, 124, 196, 0.12);
+  --info-tint:       #E4EEF9;
+  --info-strong:     #2E60A0;
+
+  /* Dark surfaces */
+  --accent-on-dark:    #FF9E7D;
+  --ink-on-dark-muted: #B39684;
+  --ink-pressed:       #1A0F09;
+
+  /* ==========================================
+   * NEUTRAL RAMP — warm
+   * ========================================== */
+  --color-gray-50:  #FCF4EC;
+  --color-gray-100: #F6E7D8;
+  --color-gray-200: #ECD6C2;
+  --color-gray-300: #D8BBA1;
+  --color-gray-400: #BE9A7C;
+  --color-gray-500: #9E7B5E;
+  --color-gray-600: #7C5E45;
+  --color-gray-700: #5C4432;
+  --color-gray-800: #3E2C1F;
+  --color-gray-900: #241710;
+
+  /* ==========================================
+   * FONT STACKS
+   * ========================================== */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+:root:root {
+  /* ==========================================
+   * STRUCTURAL NUDGES — soft, pillowy corners + a gentle lift
+   * Scoped to :root:root (specificity 0,0,2,0) so it wins over
+   * css/00-tokens-structural.css despite loading first. To override one of
+   * these tokens an app must match-or-beat that specificity (:root:root or
+   * later); a plain :root override loses.
+   * ========================================== */
+  --radius-default:     8px;
+  --radius-md:          12px;
+  --radius-lg:          14px;
+  --radius-xl:          18px;
+  --card-border-radius: var(--radius-xl);
+  --input-border-radius:var(--radius-md);
+  --btn-border-radius:  var(--radius-full);
+  --card-shadow:        var(--shadow-sm);
+  --card-shadow-hover:  var(--shadow-md);
+}
+
+/* ==========================================
+ * WORDMARK
+ * ========================================== */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--ink);
+  font-style: normal;
+}
+.wordmark-accent { color: var(--accent); }
+.wordmark-italic {
+  font-style: italic;
+  font-weight: var(--font-weight-normal);
+}
