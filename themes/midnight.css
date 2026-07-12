@@ -1,0 +1,148 @@
+/*
+ * Brand Tokens — "Midnight" theme
+ * ===============================
+ * Swap-in brand layer: a dark counterpart to Editorial. Copy this file over
+ * `css/00-tokens-brand.css` (or load it in its place) to rebrand an app.
+ * It defines every semantic name in the brand contract, scoped to :root, so
+ * the shared structural + component files render unchanged. See README.
+ *
+ * Mood: deep slate terminal. Near-black navy surfaces, light ink, an electric
+ * teal accent. Space Grotesk headlines, Inter UI, JetBrains Mono numerals.
+ *
+ * Fonts (Google):
+ *   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap
+ *
+ * NOTE: because the surfaces are dark, the neutral ramp is INVERTED relative
+ * to a light theme — --color-gray-50 is the darkest (a raised dark chip) and
+ * --color-gray-900 is the lightest. This keeps every shared usage legible,
+ * including the tooltip (bg --color-gray-800, text --paper).
+ */
+
+:root {
+  /* ==========================================
+   * SURFACES — dark slate, cool
+   * ========================================== */
+  --paper:        #0E1420;   /* page background — deep slate navy */
+  --paper-soft:   #161D2B;   /* card surface — raised */
+  --paper-sunken: #0A0F18;   /* sunken / disabled */
+  --paper-warm:   #1B2434;   /* hover tint */
+
+  /* ==========================================
+   * INK — light on dark
+   * ========================================== */
+  --ink:           #E9EDF5;
+  --ink-secondary: #C4CBD9;
+  --ink-muted:     #8A93A6;
+  --ink-faint:     #626B7D;
+  --ink-disabled:  #454D5C;
+  --ink-inverse:   #0E1420;   /* text on light / accent surfaces */
+
+  /* ==========================================
+   * LINES
+   * ========================================== */
+  --line:        #232C3C;
+  --line-strong: #384155;
+  --line-rule:   var(--ink);
+
+  /* ==========================================
+   * ACCENT — electric teal
+   * On dark, "soft"/"tint" are low-chroma dark fills, not pale washes.
+   * ========================================== */
+  --teal-50:  #E6FBF7;
+  --teal-100: #C0F3EA;
+  --teal-200: #8DE7D8;
+  --teal-300: #56E3D1;
+  --teal-400: #3DD8C4;
+  --teal-500: #26BEAB;   /* MAIN reference */
+  --teal-600: #1E9C8D;
+  --teal-700: #167064;
+  --teal-800: #124A44;
+  --teal-900: #0C302C;
+
+  --accent:         #3DD8C4;
+  --accent-hover:   #56E3D1;
+  --accent-pressed: #2BBBA9;
+  --accent-soft:    #13322F;
+  --accent-tint:    #1B4A45;
+
+  /* ==========================================
+   * SIGNALS — positive / negative / premium / info
+   * ========================================== */
+
+  --positive:        #46D394;
+  --positive-bg:     rgba(70, 211, 148, 0.14);
+  --positive-tint:   #12321F;
+  --positive-strong: #6BE0A8;
+  --positive-pressed:#34B87C;
+  --positive-border: #1E5238;
+  --positive-text:   #7EE7B2;
+
+  --negative:        #F0736A;
+  --negative-bg:     rgba(240, 115, 106, 0.14);
+  --negative-tint:   #3A1714;
+  --negative-strong: #F58C84;
+  --negative-pressed:#D85A51;
+
+  --premium:         #E3B765;
+  --premium-bg:      rgba(227, 183, 101, 0.14);
+  --premium-tint:    #382C15;
+  --premium-strong:  #EEC77E;
+  --premium-pressed: #C99E4D;
+
+  --info:            #6BA8F0;
+  --info-bg:         rgba(107, 168, 240, 0.14);
+  --info-tint:       #14263D;
+  --info-strong:     #8FBFF5;
+
+  /* Dark surfaces — accent + quiet text tuned for near-black panels. */
+  --accent-on-dark:    #56E3D1;
+  --ink-on-dark-muted: #8A93A6;
+  --ink-pressed:       #FFFFFF;
+
+  /* ==========================================
+   * NEUTRAL RAMP — INVERTED (dark → light) for a dark theme
+   * gray-50 = raised dark chip … gray-900 = lightest
+   * ========================================== */
+  --color-gray-50:  #161D2A;
+  --color-gray-100: #1E2635;
+  --color-gray-200: #2A3346;
+  --color-gray-300: #3A4459;
+  --color-gray-400: #556076;
+  --color-gray-500: #737E93;
+  --color-gray-600: #929BAD;
+  --color-gray-700: #B2BAC8;
+  --color-gray-800: #D2D8E1;   /* tooltip bg — light so --paper text reads */
+  --color-gray-900: #EBEEF3;
+
+  /* ==========================================
+   * FONT STACKS
+   * ========================================== */
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* ==========================================
+   * STRUCTURAL NUDGES — dark themes need visible edges, not shadows
+   * (Overrides a few structural tokens; safe per README.)
+   * ========================================== */
+  --card-border-color: var(--line);
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.50);
+  --shadow-lg:   0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================
+ * WORDMARK
+ * ========================================== */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--ink);
+  font-style: normal;
+}
+.wordmark-accent { color: var(--accent); }
+.wordmark-italic {
+  font-style: italic;
+  font-weight: var(--font-weight-normal);
+}

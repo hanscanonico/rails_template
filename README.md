@@ -22,6 +22,25 @@ Files are numbered for load order; include them all, in order. CSS custom
 properties don't care about definition order, so the two `00-` files can load
 in either order relative to each other.
 
+## Themes
+
+`css/00-tokens-brand.css` is the default **Editorial** brand. Four alternate
+brand layers ship in [`themes/`](themes/) — each a complete drop-in replacement
+for that one file (same semantic contract, scoped to `:root`), so swapping it is
+the whole rebrand:
+
+| Theme | Mood | Accent |
+|-------|------|--------|
+| **Editorial** *(default)* | Cream financial broadsheet | Forest emerald |
+| **Midnight** | Deep slate terminal, dark | Electric teal |
+| **Clinical** | Cool modern SaaS | Blue |
+| **Sunset** | Warm friendly consumer | Coral |
+| **Mono** | High-contrast neo-brutalist | Electric ultramarine |
+
+To use one, copy the theme file in as `00-tokens-brand.css` and load its fonts.
+See [`themes/README.md`](themes/README.md) for details and how to preview a theme
+in the demo.
+
 ## Usage in an app
 
 **Vendor the files — don't package them.** Copy `css/*` into the app's

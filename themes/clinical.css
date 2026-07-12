@@ -1,0 +1,137 @@
+/*
+ * Brand Tokens — "Clinical" theme
+ * ===============================
+ * Swap-in brand layer: cool, technical, restrained. Copy this file over
+ * `css/00-tokens-brand.css` to rebrand an app. Defines every semantic name
+ * in the brand contract, scoped to :root; shared files render unchanged.
+ *
+ * Mood: modern SaaS dashboard. Cool near-white surfaces, a confident blue
+ * accent, tight slate neutrals. Inter throughout; JetBrains Mono for data.
+ *
+ * Fonts (Google):
+ *   https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap
+ */
+
+:root {
+  /* ==========================================
+   * SURFACES — cool off-white
+   * ========================================== */
+  --paper:        #F7F9FB;   /* page background */
+  --paper-soft:   #FFFFFF;   /* card surface — pure white */
+  --paper-sunken: #EDF1F5;   /* sunken / disabled */
+  --paper-warm:   #F1F4F8;   /* hover tint (cool, despite the name) */
+
+  /* ==========================================
+   * INK — slate
+   * ========================================== */
+  --ink:           #0F172A;
+  --ink-secondary: #1E293B;
+  --ink-muted:     #64748B;
+  --ink-faint:     #94A3B8;
+  --ink-disabled:  #CBD5E1;
+  --ink-inverse:   #FFFFFF;
+
+  /* ==========================================
+   * LINES
+   * ========================================== */
+  --line:        #E2E8F0;
+  --line-strong: #CBD5E1;
+  --line-rule:   var(--ink);
+
+  /* ==========================================
+   * ACCENT — blue
+   * ========================================== */
+  --blue-50:  #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-300: #93C5FD;
+  --blue-400: #60A5FA;
+  --blue-500: #2563EB;   /* MAIN */
+  --blue-600: #1D4ED8;
+  --blue-700: #1E40AF;
+  --blue-800: #1E3A8A;
+  --blue-900: #172554;
+
+  --accent:         var(--blue-500);
+  --accent-hover:   var(--blue-600);
+  --accent-pressed: var(--blue-700);
+  --accent-soft:    var(--blue-50);
+  --accent-tint:    var(--blue-100);
+
+  /* ==========================================
+   * SIGNALS — positive / negative / premium / info
+   * ========================================== */
+
+  --positive:        #059669;
+  --positive-bg:     rgba(5, 150, 105, 0.10);
+  --positive-tint:   #ECFDF5;
+  --positive-strong: #047857;
+  --positive-pressed:#065F46;
+  --positive-border: #A7F3D0;
+  --positive-text:   #065F46;
+
+  --negative:        #DC2626;
+  --negative-bg:     rgba(220, 38, 38, 0.10);
+  --negative-tint:   #FEF2F2;
+  --negative-strong: #B91C1C;
+  --negative-pressed:#991B1B;
+
+  --premium:         #D97706;
+  --premium-bg:      rgba(217, 119, 6, 0.12);
+  --premium-tint:    #FFFBEB;
+  --premium-strong:  #B45309;
+  --premium-pressed: #92400E;
+
+  --info:            #0891B2;   /* cyan — distinct from the blue accent */
+  --info-bg:         rgba(8, 145, 178, 0.10);
+  --info-tint:       #ECFEFF;
+  --info-strong:     #0E7490;
+
+  /* Dark surfaces */
+  --accent-on-dark:    #60A5FA;
+  --ink-on-dark-muted: #94A3B8;
+  --ink-pressed:       #000000;
+
+  /* ==========================================
+   * NEUTRAL RAMP — cool slate
+   * ========================================== */
+  --color-gray-50:  #F8FAFC;
+  --color-gray-100: #F1F5F9;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #CBD5E1;
+  --color-gray-400: #94A3B8;
+  --color-gray-500: #64748B;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1E293B;
+  --color-gray-900: #0F172A;
+
+  /* ==========================================
+   * FONT STACKS
+   * ========================================== */
+  --font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* ==========================================
+   * STRUCTURAL NUDGES — soft floating cards, the SaaS default
+   * ========================================== */
+  --card-shadow:       var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+}
+
+/* ==========================================
+ * WORDMARK
+ * ========================================== */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--ink);
+  font-style: normal;
+}
+.wordmark-accent { color: var(--accent); }
+.wordmark-italic {
+  font-style: italic;
+  font-weight: var(--font-weight-normal);
+}
