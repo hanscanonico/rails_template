@@ -41,6 +41,29 @@ To use one, copy the theme file in as `00-tokens-brand.css` and load its fonts.
 See [`themes/README.md`](themes/README.md) for details and how to preview a theme
 in the demo.
 
+## Starting a new Rails app
+
+[`template/template.rb`](template/template.rb) is a Rails
+application template that does the vendoring for you:
+
+```sh
+rails new myapp --database=postgresql -T \
+  -m ~/Projets/rails_template/template/template.rb
+```
+
+It copies `css/*` into `app/assets/stylesheets/`, drops in the default
+[`template/CLAUDE.md`](template/CLAUDE.md) project guide, adds the
+Editorial fonts + body reset to the layout, and sets up the standard stack the
+guide documents: RSpec + FactoryBot + Faker + shoulda-matchers + SimpleCov,
+Capybara with headless Chrome for `js: true` system specs, Pagy, the `Callable`
+service concern, RuboCop with the custom `Rails/ServiceClassSuffix` and
+`RSpec/NoWhenInIt` cops, and a Claude Code Stop hook (`.claude/settings.json` →
+`bin/claude-quality-check`) that lints and runs targeted specs on changed files
+before each turn ends. Everything under
+[`template/files/`](template/files/) is copied verbatim into the
+app, mirroring its destination path. Pass `-T` so `rails new` skips Minitest
+(the template removes `test/` anyway).
+
 ## Usage in an app
 
 **Vendor the files — don't package them.** Copy `css/*` into the app's
