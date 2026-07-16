@@ -1,6 +1,8 @@
-# Design System
+# Rails Template
 
-A plain-CSS design system — no build step, no dependencies. Extracted from
+A starter kit for new Rails apps: an application template
+([`template/`](template/)) plus the plain-CSS design system it vendors — no
+build step, no dependencies. The design system was extracted from
 [VantageLedger](https://vantage-ledger.com); the "Editorial" look (cream paper,
 ink black, forest-emerald accent) ships as the example brand.
 
