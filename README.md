@@ -15,7 +15,7 @@ Open `demo/index.html` in a browser to see every token, utility, and component.
 | `css/01-buttons.css` | Shared | Buttons (`.btn`, variants, sizes, groups). |
 | `css/02-forms.css` | Shared | Inputs, selects, textareas, checkboxes/radios, notices, input groups. |
 | `css/03-layout.css` | Shared | Containers, grid, flex, gap, margin/padding, display utilities. |
-| `css/04-components.css` | Shared | Badges, alerts, dividers, code, spinners, progress bars, tooltips. |
+| `css/04-components.css` | Shared | Cards, badges, alerts, dividers, code, spinners, progress bars, tooltips. |
 | `css/05-typography.css` | Shared | Headings, links, size/weight/leading/tracking utilities, truncation. |
 
 Files are numbered for load order; include them all, in order. CSS custom

@@ -255,6 +255,7 @@ styles are never vendored.
 - Colors: `.text-primary`, `.text-secondary`, `.text-muted`, `.text-success`, `.text-error`, `.text-warning`
 
 **Components (`04-components.css`)**
+- Card: `.card`
 - Badges: `.badge`, `.badge-success`, `.badge-warning`, `.badge-error`, `.badge-info`
 - Alerts: `.alert`, `.alert-success`, `.alert-warning`, `.alert-error`, `.alert-info`
 - Dividers: `.divider`, `.divider-vertical`
