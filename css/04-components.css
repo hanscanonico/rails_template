@@ -2,8 +2,20 @@
  * Reusable Components
  * ===================
  * Small, utility-style UI components built on design tokens.
- * Larger components (cards, toasts, etc.) have dedicated files.
+ * Larger components (toasts, tables, etc.) have dedicated files.
  */
+
+/* ==========================================
+ * CARD
+ * ========================================== */
+
+.card {
+  padding: var(--card-padding);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+}
 
 /* ==========================================
  * BADGES — monochrome chip with leading taxonomy dot
