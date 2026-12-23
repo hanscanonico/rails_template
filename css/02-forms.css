@@ -120,7 +120,7 @@
 /* Placeholder text */
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: var(--ink-disabled);
+  color: var(--ink-faint);
 }
 
 /* ==========================================
