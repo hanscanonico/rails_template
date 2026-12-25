@@ -112,10 +112,10 @@
    * ========================================== */
 
   /* Display — Newsreader (Google). Headlines, wordmark, italic accents. */
-  --font-display: 'Newsreader', 'Source Serif Pro', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'Newsreader', 'Newsreader Georgia', 'Source Serif Pro', 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   /* Sans — Inter. UI labels, body copy, buttons, eyebrows. */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Inter Arial', 'Inter Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Mono — IBM Plex Mono. Every numeric value: prices, %, volume, tickers. */
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
