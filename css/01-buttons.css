@@ -256,7 +256,7 @@
  * RESPONSIVE
  * ========================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .btn {
     padding: var(--space-3) var(--space-4);
     font-size: var(--font-size-sm);
