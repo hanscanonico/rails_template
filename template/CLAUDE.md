@@ -246,6 +246,7 @@ styles are never vendored.
 - Text alignment: `.text-left`, `.text-center`, `.text-right`
 
 **Typography (`05-typography.css`)**
+- Titles: `h1`, `h2` and `h3` get their size, weight and margin here. No size or weight class on them: change `--page-title-size` and `--section-title-size`
 - Sizes: `.text-xs`, `.text-sm`, `.text-base`, `.text-lg`, `.text-xl`, `.text-2xl`, `.text-3xl`, `.text-4xl`
 - Weights: `.font-normal`, `.font-medium`, `.font-semibold`, `.font-bold`
 - Line heights: `.leading-tight`, `.leading-normal`, `.leading-relaxed`

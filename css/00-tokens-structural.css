@@ -102,6 +102,10 @@
   --z-toast:         1100;
   --z-tooltip:       1200;
 
+  /* Titles — both change together on a phone */
+  --page-title-size:    var(--font-size-4xl);
+  --section-title-size: var(--font-size-2xl);
+
   /* Layout */
   --container-max-width:    1300px;
   --container-max-width-lg: 1600px;
@@ -131,6 +135,9 @@
   --input-border-color-focus: var(--ink);
   --input-bg:               var(--paper-soft);
   --input-font-size:        var(--font-size-base);
+  /* For what stands beside a field and must be as high as it is */
+  --input-height:           calc(var(--input-font-size) * var(--line-height-normal) + 2 * (var(--input-padding-y) + var(--input-border-width)));
+  --select-arrow-room:      var(--space-8);
 
   --card-padding:        var(--space-6);
   --card-padding-sm:     var(--space-5);
@@ -156,10 +163,12 @@
 /* Responsive overrides */
 @media (max-width: 48em) {
   :root {
-    --navbar-height: var(--navbar-height-mobile);
-    --card-padding:  var(--space-5);
-    --btn-padding-x: var(--space-4);
-    --btn-padding-y: var(--space-2);
+    --page-title-size:    1.75rem;
+    --section-title-size: 1.375rem;
+    --navbar-height:      var(--navbar-height-mobile);
+    --card-padding:       var(--space-5);
+    --btn-padding-x:      var(--space-4);
+    --btn-padding-y:      var(--space-2);
   }
 }
 
@@ -201,10 +210,9 @@
 
 /* Eyebrow — used above section headlines */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-widest);
-  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
   color: var(--accent);
   font-weight: var(--font-weight-semibold);
 }

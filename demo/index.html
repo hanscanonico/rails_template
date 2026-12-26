@@ -110,23 +110,25 @@
         <button class="btn btn-outline-secondary">Outline secondary</button>
         <button class="btn btn-secondary">Secondary</button>
         <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-outline btn-danger">Outline danger</button>
       </div>
       <div class="flex flex-wrap gap-3 mt-4" style="align-items: center;">
         <button class="btn btn-primary btn-sm">Small</button>
         <button class="btn btn-primary">Default</button>
         <button class="btn btn-primary btn-lg">Large</button>
       </div>
+      <p class="mt-4">Text with <button class="btn-bare underline">a bare button</button> in it.</p>
     </section>
 
     <!-- FORMS -->
     <section class="demo-section">
       <h2>Forms</h2>
       <div class="grid grid-2 gap-6 mt-4">
-        <div>
+        <div class="flex flex-col gap-5">
           <div class="form-group">
             <label class="form-label form-label-required">Text input</label>
             <input class="form-input" type="text" placeholder="Placeholder">
-            <p class="form-hint">A hint below the field.</p>
+            <span class="form-hint">A hint below the field.</span>
           </div>
           <div class="form-group">
             <label class="form-label">Select</label>
@@ -136,7 +138,19 @@
             <label class="form-label">Textarea</label>
             <textarea class="form-textarea" rows="3" placeholder="Longer text…"></textarea>
           </div>
-          <div class="form-group form-group-checkbox">
+          <div class="form-group">
+            <label class="form-label">Field with an error</label>
+            <input class="form-input is-invalid" type="email" value="you@example">
+            <p class="form-error">The address needs a domain.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Field with a button</label>
+            <div class="input-group">
+              <input class="form-input" type="password">
+              <button class="btn btn-outline" type="button">Show</button>
+            </div>
+          </div>
+          <div class="form-group-checkbox">
             <input class="form-checkbox" type="checkbox" id="demo-check" checked>
             <label class="form-checkbox-label" for="demo-check">A checkbox</label>
           </div>
