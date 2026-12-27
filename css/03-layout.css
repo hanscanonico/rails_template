@@ -5,8 +5,11 @@
  * Uses design tokens from 00-tokens-brand.css / 00-tokens-structural.css
  */
 
-html {
-  scroll-behavior: smooth;
+/* Only towards a place in the same page. Turbo scrolls each page that it opens too, and marks <html> meanwhile. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target):not([data-turbo-visit-direction]) {
+    scroll-behavior: smooth;
+  }
 }
 
 .site-body {
